@@ -5,7 +5,7 @@
 ## Required Structure
 
 ### Cover Page
-- Project title, `ITT633`, `September 2026 – January 2027`, FSKM / UiTM, Lecturer: `Kamarul Ariffin Bin Abdul Basit`
+- Project title, `ITT633`, `September 2026 – January 2027`, Faculty of Computer Science and Mathematics / UiTM, Lecturer: `Kamarul Ariffin Bin Abdul Basit`
 - Group members (Group Leader listed first and labelled) with student IDs
 
 ### Chapter 1: Introduction
@@ -27,7 +27,7 @@
 - Configuration deployment and verification process
 
 ### Chapter 4: Testing Results and Analysis
-- Planned test scenarios (`TC01`–`TC07`) with procedure, expected result, actual result, pass/fail status, and labelled evidence
+- Planned test scenarios (`TC1`–`TC12`) with procedure, expected result, actual result, pass/fail status, and labelled evidence
 - Before-vs-after configuration and operational state comparison
 - Observed failures, troubleshooting steps, corrective actions, and retest results
 - Analysis of whether each objective and measurable success criterion was achieved

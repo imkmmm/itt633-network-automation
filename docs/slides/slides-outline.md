@@ -9,7 +9,7 @@
 4. **Network Topology** — Clean, readable, clearly labelled topology diagram (devices, interfaces, IPs, subnets/VLANs).
 5. **Automation Workflow & Tools** — Architecture flow (`Inventory + Templates → Automation Script → Devices → Verification`) and selected tools.
 6. **Implementation Highlights** — Key configuration logic, error handling, and verification logic.
-7. **Testing & Verification Results** — Selected readable screenshots, CLI outputs (`show` commands), before/after comparisons, and `TC01`–`TC07` summary.
+7. **Testing & Verification Results** — Selected readable screenshots, CLI outputs (`show` commands), before/after comparisons, and `TC1`–`TC12` summary.
 8. **Conclusion & Individual Contributions** — Achievements, limitations, future work, and per-member contributions.
 
 ## Live Demonstration Checklist (Section 17)

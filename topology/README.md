@@ -1,17 +1,17 @@
 # Network Topology (`topology/`)
 
-## Deployed GNS3 Topology (Report Section 2.2)
+## Deployed GNS3 Topology (Report Sections 2.2 & 2.5)
 
 ![Deployed GNS3 Topology](gns3-deployed-topology.png)
 
-All three Cisco IOS 12.4 routers (`R1`, `R2`, `R3`) and the Ubuntu automation host (`Ubuntu1-1`) connect to a central `CiscoIOSvL2 15.2` switch (`CiscoIOSvL215.2(20200924:215240)-1`), forming the shared `10.0.0.0/24` multiaccess Ethernet transit and SSH management segment:
+Built in **GNS3 `2.2.61`** (`021126 group discussion.gns3`): three **Dynamips Cisco 3725** routers running **Cisco IOS 12.4** (`c3725-adventerprisek9-mz.124-15.TC11.image`) and the **Ubuntu `24.04.4 LTS`** automation host (`Ubuntu1-1` / VMware `Ubuntu 1`) connect to a central **Cisco IOSvL2 (`15.2`)** switch, forming the shared `10.0.0.0/24` multiaccess Ethernet transit and SSH management segment:
 
 | Switch Port | Connected Device & Interface | Purpose |
 | --- | --- | --- |
 | `Gi0/0` | `R1` (`FastEthernet0/0` — `10.0.0.1/24`) | Transit & SSH management |
 | `Gi0/1` | `R2` (`FastEthernet0/1` — `10.0.0.2/24`) | Transit & SSH management |
 | `Gi0/2` | `R3` (`FastEthernet0/1` — `10.0.0.3/24`) | Transit & SSH management |
-| `Gi0/3` | `Ubuntu1-1` (`e0` / `ens33` — `10.0.0.10/24`) | Automation VM SSH management |
+| `Gi0/3` | `Ubuntu1-1` (`e0` / `ens33` — `10.0.0.10/24`) | Automation VM SSH management (`ens37` NAT: `192.168.42.118/24`) |
 
 ### Departmental LANs & End Hosts
 
