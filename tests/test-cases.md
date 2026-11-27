@@ -58,7 +58,7 @@ Three manual CLI configuration runs and three automated `configure_ospf.py` runs
 | Test Stage | Target Router(s) | Expected Behaviour | Observed Outcome | Status | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | **Report `T12` (Archive `TC09`)** | `R1` (`10.0.0.1`) | Reject wrong SSH password with `NetmikoAuthenticationException` | Printed `[PASS] Invalid SSH credentials rejected by R1` | **PASS** *(single-router)* | [`Fig4.14_Invalid_SSH_R1_Rejected.png`](evidence/fault-and-ssh/Fig4.14_Invalid_SSH_R1_Rejected.png) |
-| **Multi-Router SSH Failure (`tc10_ssh_failure_report.csv`, 27 Nov 2026 15:20)** | `R1`, `R2`, `R3` | Log `AUTH_FAILED` on `R1` and continue SSH connections to `R2` & `R3` | `R1`: `AUTH_FAILED` (`PASS`); `R2`: `CONNECTED` (`PASS`); `R3`: `CONNECTED` (`PASS`) | **PASS** *(multi-router)* | [`reports/tc10_ssh_failure_report.csv`](reports/tc10_ssh_failure_report.csv) |
+| **Multi-Router SSH Failure (`test_ssh_failure_reporting.py` → `tc10_ssh_failure_report.csv`, 27 Nov 2026 15:20)** | `R1`, `R2`, `R3` | Log `AUTH_FAILED` on `R1` and continue SSH connections to `R2` & `R3` | `R1`: `AUTH_FAILED` (`PASS`); `R2`: `CONNECTED` (`PASS`); `R3`: `CONNECTED` (`PASS`) (`3/3` PASS) | **PASS** *(multi-router)* | [`test_ssh_failure_reporting.py`](../automation/test_ssh_failure_reporting.py), [`reports/tc10_ssh_failure_report.csv`](reports/tc10_ssh_failure_report.csv) |
 
 ---
 
@@ -74,7 +74,7 @@ Three manual CLI configuration runs and three automated `configure_ospf.py` runs
 
 ## 6. Project Archive `TC10` (`TC10_01`–`TC10_07`) — Automated Passive-Interface Behaviour & Restoration
 
-Tests conducted on 27 November 2026 (`14:44`–`15:11`) using `manage_ospf_passive.py`, `ospf_report.py`, and `test_connectivity.py` to demonstrate active vs. passive OSPF transit interface behaviour on `R1 FastEthernet0/0`:
+Tests conducted on 27 November 2026 (`14:44`–`15:11`) using [`manage_ospf_passive.py`](../automation/manage_ospf_passive.py), [`ospf_report.py`](../automation/ospf_report.py), and [`test_connectivity.py`](../automation/test_connectivity.py) to demonstrate active vs. passive OSPF transit interface behaviour on `R1 FastEthernet0/0`:
 
 | Step ID | Command / Action | Observed Network & Script Result | Status | Evidence Screenshot |
 | --- | --- | --- | --- | --- |
@@ -82,6 +82,6 @@ Tests conducted on 27 November 2026 (`14:44`–`15:11`) using `manage_ospf_passi
 | **TC10_02** | `python manage_ospf_passive.py passive` | Applied `passive-interface FastEthernet0/0` under `router ospf 1` on `R1` (`[SUCCESS]`, temporary change not saved) | **PASS** | [`TC10_02_Automated_Passive.png`](evidence/passive-interface/TC10_02_Automated_Passive.png) |
 | **TC10_03** | `R2#show ip ospf neighbor` | `R2` lost `R1` (`1.1.1.1`) adjacency; only `3.3.3.3` (`FULL/DROTHER` via `Fa0/1`) remained | **PASS** | [`TC10_03_R2_After_Passive.png`](evidence/passive-interface/TC10_03_R2_After_Passive.png) |
 | **TC10_04** | `R3#show ip ospf neighbor` | `R3` lost `R1`; `R2` (`2.2.2.2`) promoted from `BDR` to `FULL/DR` via `Fa0/1` | **PASS** | [`TC10_04_R3_After_Passive.png`](evidence/passive-interface/TC10_04_R3_After_Passive.png) |
-| **TC10_05** | `python manage_ospf_passive.py restore` | Applied `no passive-interface FastEthernet0/0` on `R1`; neighbors restored (`2.2.2.2 FULL/DR`, `3.3.3.3 FULL/DROTHER`) | **PASS** | [`TC10_05_Automated_Restore.png`](evidence/passive-interface/TC10_05_Automated_Restore.png) |
+| **TC10_05** | `python manage_ospf_passive.py restore` | Applied `no passive-interface FastEthernet0/0` and saved config (`save_config()`) on `R1`; neighbors restored (`2.2.2.2 FULL/DR`, `3.3.3.3 FULL/DROTHER`) | **PASS** | [`TC10_05_Automated_Restore.png`](evidence/passive-interface/TC10_05_Automated_Restore.png) |
 | **TC10_06** | `python ospf_report.py` (`15:00:25`) | `R1`, `R2`, `R3` all `PASS` (`3/3 PASS`); saved [`ospf_verification_report.csv`](reports/ospf_verification_report.csv) | **PASS** | [`TC10_06_Final_OSPF_Verification.png`](evidence/passive-interface/TC10_06_Final_OSPF_Verification.png) |
 | **TC10_07** | `python test_connectivity.py` (`15:03:03`) | All `9/9` router-to-PC pings `100%` `PASS`; saved [`connectivity_results.csv`](reports/connectivity_results.csv) | **PASS** | [`TC10_07_Final_Connectivity.png`](evidence/passive-interface/TC10_07_Final_Connectivity.png) |

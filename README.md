@@ -41,7 +41,7 @@ See [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md) for the detailed contributi
 
 ## Appendix A — Python Source Code Index
 
-All 12 Python automation scripts ([Table 3.1](automation/README.md)) and the device inventory are organized below for direct inspection from the Final Report:
+All 14 Python automation scripts (12 core scripts in [Table 3.1](automation/README.md) plus 2 supplementary scripts) and the device inventory are organized below for direct inspection from the Final Report:
 
 | Script / File | Responsibility | GitHub Link |
 | --- | --- | --- |
@@ -57,6 +57,8 @@ All 12 Python automation scripts ([Table 3.1](automation/README.md)) and the dev
 | `fault_detector.py` | Detect interface, OSPF, and ping failures (`fault_report.csv`) and pinpoint likely local faults | [`automation/fault_detector.py`](automation/fault_detector.py) |
 | `master_automation.py` | Combined verification, router-to-PC pings, and running-config backup script | [`automation/master_automation.py`](automation/master_automation.py) |
 | `demo_runner.py` | Guided 6-stage + optional fault demonstration runner (`--guided` or interactive menu) | [`automation/demo_runner.py`](automation/demo_runner.py) |
+| `manage_ospf_passive.py` | Automated R1 `FastEthernet0/0` `status` / `passive` / `restore` control (`save_config()` on `restore`) | [`automation/manage_ospf_passive.py`](automation/manage_ospf_passive.py) |
+| `test_ssh_failure_reporting.py` | TC10 read-only multi-router SSH failure reporting test (invalid R1 password, continues to R2–R3; writes `tc10_ssh_failure_report.csv`) | [`automation/test_ssh_failure_reporting.py`](automation/test_ssh_failure_reporting.py) |
 | `router_inventory.csv` | Tabular reference of R1–R3 management IPs, Router IDs, interfaces, LAN subnets, area, priorities, and cost | [`inventory/router_inventory.csv`](inventory/router_inventory.csv) |
 
 *(A copy-pasteable list of full HTTPS links for Microsoft Word is available in [`docs/APPENDIX_A_SOURCE_CODE_LINKS.md`](docs/APPENDIX_A_SOURCE_CODE_LINKS.md).)*
@@ -88,9 +90,9 @@ This project automates **multiaccess OSPFv2 configuration, operational verificat
 | **Baseline & OSPF Deployment (`T01`–`T09`)** | Pre-automation `24/24 PASS`, OSPF DR/BDR/DROTHER `FULL` states verified, `6/6` remote `/24` routes (`[110/20]`), `9/9` router-to-PC pings `100%`, `30/30` integrated health PASS | [`tests/test-cases.md`](tests/test-cases.md), [`tests/reports/`](tests/reports/) |
 | **PC-to-PC Connectivity (`T10`)** | All `6/6` directed VPCS ping pairs (`PC1↔PC2`, `PC1↔PC3`, `PC2↔PC3`) succeeded with `5/5` replies | [`tests/evidence/pc-to-pc-pings/`](tests/evidence/pc-to-pc-pings/) |
 | **Timing Comparison (`T11` / `TC11`)** | **Manual mean:** `247.80 s` (median `267.31 s`) vs. **Automated mean:** `23.94 s` (median `23.65 s`) — **90.34% mean reduction (`10.35×` faster)** with `3/3` OSPF PASS | [`tests/evidence/timing-comparison/`](tests/evidence/timing-comparison/) |
-| **Invalid SSH & Multi-Router Continuation (`T12` / `TC10` CSV)** | Invalid SSH rejected on `R1` (`NetmikoAuthenticationException`); multi-router failure test recorded `R1 AUTH_FAILED` (`PASS`) while continuing cleanly to `R2` & `R3` (`CONNECTED` `PASS`) | [`tests/reports/tc10_ssh_failure_report.csv`](tests/reports/tc10_ssh_failure_report.csv), [`tests/evidence/fault-and-ssh/`](tests/evidence/fault-and-ssh/) |
+| **Invalid SSH & Multi-Router Continuation (`T12` / `TC10` CSV)** | Invalid SSH rejected on `R1` (`NetmikoAuthenticationException`); [`test_ssh_failure_reporting.py`](automation/test_ssh_failure_reporting.py) recorded `R1 AUTH_FAILED` (`PASS`) while continuing cleanly to `R2` & `R3` (`CONNECTED` `PASS`) | [`tests/reports/tc10_ssh_failure_report.csv`](tests/reports/tc10_ssh_failure_report.csv), [`tests/evidence/fault-and-ssh/`](tests/evidence/fault-and-ssh/) |
 | **Fault Detection & Recovery (`T13`)** | Before fault `30/30 PASS` → `R3 Fa0/0` admin down `24/30 PASS, 6 FAIL` → Restored `30/30 PASS` | [`tests/evidence/fault-and-ssh/`](tests/evidence/fault-and-ssh/) |
-| **Passive Interface Behaviour (`TC10_01`–`TC10_07`)** | Setting `R1 Fa0/0` passive caused R1 neighbor drop and `R2` promotion to `DR`; restoring active interface returned `3/3` OSPF PASS & `9/9` ping PASS | [`tests/evidence/passive-interface/`](tests/evidence/passive-interface/) |
+| **Passive Interface Behaviour (`TC10_01`–`TC10_07`)** | Setting `R1 Fa0/0` passive via [`manage_ospf_passive.py`](automation/manage_ospf_passive.py) caused R1 neighbor drop and `R2` promotion to `DR`; restoring active interface returned `3/3` OSPF PASS & `9/9` ping PASS | [`tests/evidence/passive-interface/`](tests/evidence/passive-interface/) |
 
 ---
 
@@ -98,7 +100,7 @@ This project automates **multiaccess OSPFv2 configuration, operational verificat
 
 | Path | Contents |
 | --- | --- |
-| [`automation/`](automation/README.md) | 12 Python/Netmiko automation, verification, reset, health-check, and fault-detection scripts |
+| [`automation/`](automation/README.md) | 14 Python/Netmiko automation, verification, reset, health-check, passive-interface, and fault-testing scripts |
 | [`inventory/`](inventory/README.md) | `router_inventory.csv` device and OSPF parameter table |
 | [`topology/`](topology/README.md) | Deployed GNS3 topology diagram (`gns3-deployed-topology.png`) and Packet Tracer proposal (`proposal-topology.pkt`) |
 | [`configs/`](configs/README.md) | Sanitized baseline (pre-OSPF) and post-automation (OSPFv2) router configurations |
