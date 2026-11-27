@@ -1,9 +1,28 @@
-# Network Topology Files
+# Network Topology (`topology/`)
 
-Store your simulator/emulator topology files and exported network diagrams in this folder.
+## Deployed GNS3 Topology (Report Section 2.2)
 
-## Section 6 Compliance Checklist
-- [ ] **Enterprise / Company Scenario:** Realistic HQ, branches, departments, routers, switches, servers, end-user devices, and WAN links matching your scenario.
-- [ ] **Clear Labelling:** Every device name, interface, link/connection, IP address, subnet mask, VLAN, and service is clearly labelled on the exported diagram (`topology-diagram.png` / `.svg`).
-- [ ] **Topology Project File:** Include your `.gns3`, `.unl` (EVE-NG), or `.pkt` (Packet Tracer) topology file.
-- [ ] **Exclude Heavy Images:** Do **not** commit IOS `.bin`, `.qcow2`, `.vmdk`, `.ova`, or runtime emulator directories (`dynamips/`, `qemu/`, `vpcs/`). They are ignored by `.gitignore` and excluded from the uFuture ZIP so both GitHub and uFuture stay under 100 MB.
+![Deployed GNS3 Topology](gns3-deployed-topology.png)
+
+All three Cisco IOS 12.4 routers (`R1`, `R2`, `R3`) and the Ubuntu automation host (`Ubuntu1-1`) connect to a central `CiscoIOSvL2 15.2` switch (`CiscoIOSvL215.2(20200924:215240)-1`), forming the shared `10.0.0.0/24` multiaccess Ethernet transit and SSH management segment:
+
+| Switch Port | Connected Device & Interface | Purpose |
+| --- | --- | --- |
+| `Gi0/0` | `R1` (`FastEthernet0/0` — `10.0.0.1/24`) | Transit & SSH management |
+| `Gi0/1` | `R2` (`FastEthernet0/1` — `10.0.0.2/24`) | Transit & SSH management |
+| `Gi0/2` | `R3` (`FastEthernet0/1` — `10.0.0.3/24`) | Transit & SSH management |
+| `Gi0/3` | `Ubuntu1-1` (`e0` / `ens33` — `10.0.0.10/24`) | Automation VM SSH management |
+
+### Departmental LANs & End Hosts
+
+| LAN | Router Gateway Interface | Host & Interface |
+| --- | --- | --- |
+| `192.168.10.0/24` (LAN 1) | `R1 FastEthernet0/1` (`192.168.10.1/24`) | `PC1 e0` (`192.168.10.10/24`) |
+| `192.168.20.0/24` (LAN 2) | `R2 FastEthernet0/0` (`192.168.20.1/24`) | `PC2 e0` (`192.168.20.10/24`) |
+| `192.168.30.0/24` (LAN 3) | `R3 FastEthernet0/0` (`192.168.30.1/24`) | `PC3 e0` (`192.168.30.10/24`) |
+
+## Files in This Folder
+- [`gns3-deployed-topology.png`](gns3-deployed-topology.png) — Final deployed GNS3 multiaccess OSPFv2 topology diagram (Figure 2.1 in the Final Report).
+- [`proposal-topology.pkt`](proposal-topology.pkt) — Initial Cisco Packet Tracer topology created during the proposal phase (`Router0`, `Router1`, `Router2`).
+
+> **Note:** Cisco IOS image binaries and VMware/GNS3 runtime VM snapshots are excluded via [`.gitignore`](../.gitignore) so the repository and uFuture submission archive remain well under `100 MB`.

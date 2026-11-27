@@ -1,0 +1,4 @@
+Router,Management_IP,Router_ID,OSPF_Interface,LAN_Interface,LAN_Network,OSPF_Area,Priority,Cost
+R1,10.0.0.1,1.1.1.1,FastEthernet0/0,FastEthernet0/1,192.168.10.0/24,0,200,10
+R2,10.0.0.2,2.2.2.2,FastEthernet0/1,FastEthernet0/0,192.168.20.0/24,0,100,10
+R3,10.0.0.3,3.3.3.3,FastEthernet0/1,FastEthernet0/0,192.168.30.0/24,0,0,10

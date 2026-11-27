@@ -1,26 +1,12 @@
-# Individual Group Member Contributions (Sections 3 & 18)
+# Individual Contributions (Sections 3 & 18)
 
-All four (4) group members must actively contribute to **development, testing, documentation, and presentation**, and each member must be able to explain the entire solution plus their own contributions during the demonstration.
+All four members of Group `CDCS2555B` actively contributed to planning, topology design, development, testing, documentation, and presentation preparation. In compliance with ITT633 guidelines, the **Group Leader is listed first**.
 
-> **Guideline Rule:** List the **Group Leader first** and label their role clearly.
+## Member Contribution Record (from Final Report)
 
-## Member Role & Output Matrix
-
-| Order | Role | Full Name | Student ID | GitHub Username | Development Tasks | Testing & Verification | Documentation & Slides |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **Group Leader** | `<Leader Full Name>` | `2025XXXXXX` | `@imkmmm` | `<e.g., Repo setup, deployment script>` | `<e.g., TC01, TC02, TC06>` | `<e.g., Proposal, Ch 1 & 3, Report merge>` |
-| 2 | Member | `<Member 2 Full Name>` | `2025XXXXXX` | `@<username>` | `<e.g., Topology & baseline configs>` | `<e.g., TC03, TC04>` | `<e.g., Ch 2, Topology diagram>` |
-| 3 | Member | `<Member 3 Full Name>` | `2025XXXXXX` | `@<username>` | `<e.g., Jinja2 templates & inventory>` | `<e.g., TC05, TC07>` | `<e.g., Ch 4, Evidence compilation>` |
-| 4 | Member | `<Member 4 Full Name>` | `2025XXXXXX` | `@<username>` | `<e.g., Verification & error logging>` | `<e.g., Retests & log capture>` | `<e.g., Ch 5, PowerPoint slides>` |
-
-## Weekly Progress Log (8-Week Timeline — Section 14)
-
-| Week | Target Output (Guideline) | Completed Work | Lead Contributor(s) |
-| --- | --- | --- | --- |
-| **Week 1** | Proposal and proposed topology | `<update>` | All members |
-| **Week 2** | Working baseline network | `<update>` | `<names>` |
-| **Week 3** | Workflow, inventory, ready environment | `<update>` | `<names>` |
-| **Week 4–5** | Working scripts / automation files | `<update>` | `<names>` |
-| **Week 6** | Integrated automation across devices | `<update>` | `<names>` |
-| **Week 7** | Test evidence and results analysis | `<update>` | `<names>` |
-| **Week 8** | Final submission and demonstration readiness | `<update>` | All members |
+| Order | Role | Full Name | Student ID | GitHub | Individual Contributions |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Group Leader** | **Umar Abdul Aziz Bin Mohamad Hiswandy** | `2024666724` | — | Coordinated project activities and supported technical discussions on OSPFv2 configuration and routing concepts. Led preparation of the final report, including project specifications, implementation procedures, testing results and analysis, while ensuring alignment with project objectives and requirements. |
+| 2 | Member | **Muhammad Imran Hakim Bin Azam** | `2024651972` | `@imkmmm` | Established the GNS3 environment, resolved Cisco IOS image and licensing issues, and performed initial router configuration and SSH setup. Developed the initial Python-based OSPFv2 automation, organised source code through GitHub, and contributed to presentation slide preparation. |
+| 3 | Member | **Nur Hadifah Binti Zainuddin** | `2024246792` | — | Developed additional Python automation functions for OSPF verification, connectivity testing, network health monitoring, fault detection, and passive-interface management. Conducted troubleshooting, performance comparisons, and testing evidence collection, while contributing to report formatting, technical documentation review, and presentation preparation. |
+| 4 | Member | **Tuan Aira Farzana Binti Tuan Shaharum** | `2024202526` | — | Planned and designed the network topology, assisted with initial router configuration, and supported network implementation activities. Led development of presentation slides, organised technical information and testing results, and contributed to final report preparation, documentation review, and presentation content. |

@@ -1,0 +1,25 @@
+Router,Check,Target,Expected,Actual,Result,Detail
+R1,Interface,FastEthernet0/0,10.0.0.1 up/up,10.0.0.1 up/up,PASS,
+R1,Interface,FastEthernet0/1,192.168.10.1 up/up,192.168.10.1 up/up,PASS,
+R1,OSPF process,All OSPFv2 processes,ABSENT,ABSENT,PASS,
+R1,OSPF neighbors,All,NONE,0,PASS,Expected before OSPF configuration
+R1,OSPF routes,All,NONE,0,PASS,Expected before OSPF configuration
+R1,Ping,PC1 (192.168.10.10),REACHABLE,REACHABLE,PASS,100% ping success
+R1,Ping,PC2 (192.168.20.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R1,Ping,PC3 (192.168.30.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R2,Interface,FastEthernet0/0,192.168.20.1 up/up,192.168.20.1 up/up,PASS,
+R2,Interface,FastEthernet0/1,10.0.0.2 up/up,10.0.0.2 up/up,PASS,
+R2,OSPF process,All OSPFv2 processes,ABSENT,ABSENT,PASS,
+R2,OSPF neighbors,All,NONE,0,PASS,Expected before OSPF configuration
+R2,OSPF routes,All,NONE,0,PASS,Expected before OSPF configuration
+R2,Ping,PC1 (192.168.10.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R2,Ping,PC2 (192.168.20.10),REACHABLE,REACHABLE,PASS,100% ping success
+R2,Ping,PC3 (192.168.30.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R3,Interface,FastEthernet0/0,192.168.30.1 up/up,192.168.30.1 up/up,PASS,
+R3,Interface,FastEthernet0/1,10.0.0.3 up/up,10.0.0.3 up/up,PASS,
+R3,OSPF process,All OSPFv2 processes,ABSENT,ABSENT,PASS,
+R3,OSPF neighbors,All,NONE,0,PASS,Expected before OSPF configuration
+R3,OSPF routes,All,NONE,0,PASS,Expected before OSPF configuration
+R3,Ping,PC1 (192.168.10.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R3,Ping,PC2 (192.168.20.10),UNREACHABLE,UNREACHABLE,PASS,0% ping success
+R3,Ping,PC3 (192.168.30.10),REACHABLE,REACHABLE,PASS,100% ping success

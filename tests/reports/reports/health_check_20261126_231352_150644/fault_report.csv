@@ -1,0 +1,31 @@
+Router,Check,Target,Result,Detail
+R1,Interface,FastEthernet0/0,PASS,up/up (IP 10.0.0.1)
+R1,Interface,FastEthernet0/1,PASS,up/up (IP 192.168.10.1)
+R1,OSPF process,ospf 1,PASS,Enabled
+R1,OSPF neighbor,2.2.2.2,PASS,FULL/BDR
+R1,OSPF neighbor,3.3.3.3,PASS,FULL/DROTHER
+R1,OSPF route,192.168.20.0/24,PASS,Learned
+R1,OSPF route,192.168.30.0/24,PASS,Learned
+R1,Ping,PC1 (192.168.10.10),PASS,100% success
+R1,Ping,PC2 (192.168.20.10),PASS,100% success
+R1,Ping,PC3 (192.168.30.10),PASS,100% success
+R2,Interface,FastEthernet0/0,PASS,up/up (IP 192.168.20.1)
+R2,Interface,FastEthernet0/1,PASS,up/up (IP 10.0.0.2)
+R2,OSPF process,ospf 1,PASS,Enabled
+R2,OSPF neighbor,1.1.1.1,PASS,FULL/DR
+R2,OSPF neighbor,3.3.3.3,PASS,FULL/DROTHER
+R2,OSPF route,192.168.10.0/24,PASS,Learned
+R2,OSPF route,192.168.30.0/24,PASS,Learned
+R2,Ping,PC1 (192.168.10.10),PASS,100% success
+R2,Ping,PC2 (192.168.20.10),PASS,100% success
+R2,Ping,PC3 (192.168.30.10),PASS,100% success
+R3,Interface,FastEthernet0/0,PASS,up/up (IP 192.168.30.1)
+R3,Interface,FastEthernet0/1,PASS,up/up (IP 10.0.0.3)
+R3,OSPF process,ospf 1,PASS,Enabled
+R3,OSPF neighbor,1.1.1.1,PASS,FULL/DR
+R3,OSPF neighbor,2.2.2.2,PASS,FULL/BDR
+R3,OSPF route,192.168.10.0/24,PASS,Learned
+R3,OSPF route,192.168.20.0/24,PASS,Learned
+R3,Ping,PC1 (192.168.10.10),PASS,100% success
+R3,Ping,PC2 (192.168.20.10),PASS,100% success
+R3,Ping,PC3 (192.168.30.10),PASS,100% success

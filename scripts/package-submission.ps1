@@ -2,9 +2,9 @@
 .SYNOPSIS
     Packages ITT633 Deliverable 3 (Network Automation Project Files) into a clean ZIP under 100 MB.
 .DESCRIPTION
-    Stages README.md, requirements.txt, .env.example, automation/, inventory/, templates/,
-    topology/, configs/, and tests/ into dist\ITT633_Project_Files, filters out virtual
-    environments, secrets, and heavy emulator images, and outputs dist\ITT633_Project_Files.zip.
+    Stages README.md, requirements.txt, automation/, inventory/, topology/, configs/, and tests/
+    into dist\ITT633_CDCS2555B_Project_Files, filters out virtual environments, secrets, and
+    heavy emulator images, and outputs dist\ITT633_CDCS2555B_Project_Files.zip.
 #>
 
 Set-StrictMode -Version Latest
@@ -12,17 +12,15 @@ $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $DistDir = Join-Path $RepoRoot 'dist'
-$StageDir = Join-Path $DistDir 'ITT633_Project_Files'
-$ZipPath = Join-Path $DistDir 'ITT633_Project_Files.zip'
+$StageDir = Join-Path $DistDir 'ITT633_CDCS2555B_Project_Files'
+$ZipPath = Join-Path $DistDir 'ITT633_CDCS2555B_Project_Files.zip'
 $MaxSizeMB = 100
 
 $IncludePaths = @(
     'README.md',
     'requirements.txt',
-    '.env.example',
     'automation',
     'inventory',
-    'templates',
     'topology',
     'configs',
     'tests'
@@ -105,7 +103,7 @@ foreach ($relPath in $IncludePaths) {
                 Write-Warning "Excluded secret file from archive: $relPath\$relativeSubPath"
                 return
             }
-            if ($ExcludedExtensions -contains $ext -or $fileName -like '~$*') {
+            if ($ExcludedExtensions -contains $ext -or $fileName -like '~$*' -or $fileName -eq 'desktop.ini') {
                 Write-Warning "Excluded heavy/temp file from archive: $relPath\$relativeSubPath"
                 return
             }

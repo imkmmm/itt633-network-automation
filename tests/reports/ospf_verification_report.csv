@@ -1,0 +1,4 @@
+Router,OSPF Process,Neighbors,Routing,Overall
+R1,PASS,PASS,PASS,PASS
+R2,PASS,PASS,PASS,PASS
+R3,PASS,PASS,PASS,PASS

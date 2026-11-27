@@ -1,14 +1,36 @@
-# Automation Scripts & Playbooks
+# Automation Scripts (`automation/`)
 
-Place all network automation source code, playbooks, and helper modules in this directory.
+This directory contains all **12 Python + Netmiko scripts** developed for the ITT633 Multiaccess OSPFv2 Network Automation Project (matching Report Chapter 3, Table 3.1).
 
-## Section 5 & Section 9 Guideline Checklist
-- [ ] **Single main area:** Focus on one main automation area (e.g., OSPFv2, VLANs/Trunking, ACLs, NAT/PAT, VPN/IPsec, DHCP, NTP, or Config Backup & Verification).
-- [ ] **Multi-device execution:** Configure and verify **multiple** network devices (not a single device or single trivial command).
-- [ ] **Separate input/inventory:** Read target devices and parameters from `inventory/` and `templates/` rather than hardcoding IPs or credentials in scripts.
-- [ ] **Error handling:** Catch and clearly report SSH timeouts, authentication failures, and CLI configuration errors per device.
-- [ ] **Post-deployment verification:** Do not assume a script succeeding without exceptions means the network works; retrieve operational state (`show` commands) and compare against expected values.
+## Script Inventory (Table 3.1)
 
-## Recommended File Layout
-- `deploy_config.py` (or Ansible playbook) — Connects over SSH, applies configuration templates, and captures post-automation configs to `configs/post-automation/`.
-- `verify_network.py` — Collects operational outputs (e.g., `show ip ospf neighbor`, `show ip route`, `show vlan brief`), compares against expected state, and saves evidence logs under `tests/evidence/`.
+| Script | Purpose | Modifies Router Config? |
+| --- | --- | --- |
+| [`test_ssh.py`](test_ssh.py) | Tests SSH reachability to R1–R3 (`netadmin`) and prints `show ip interface brief` | No |
+| [`pre_automation_check.py`](pre_automation_check.py) | Verifies 24 pre-automation baseline conditions (interfaces up/up, OSPF absent, local PC reachable, remote PCs unreachable) | No |
+| [`configure_ospf.py`](configure_ospf.py) | Deploys `ip ospf priority`, `ip ospf cost 10`, `router ospf 1`, `router-id`, area 0 networks, and `passive-interface`; checks IOS error patterns and runs `save_config()` | Yes |
+| [`verify_ospf.py`](verify_ospf.py) | Collects and prints `show ip ospf neighbor`, `show ip route ospf`, and `show ip protocols` across R1–R3 | No |
+| [`ospf_report.py`](ospf_report.py) | Validates OSPF process `1`, exact DR/BDR/DROTHER `FULL` neighbor roles, and remote `/24` routes; writes `ospf_verification_report.csv` | No |
+| [`test_connectivity.py`](test_connectivity.py) | Runs 9 router-to-PC ping tests (`repeat 3 timeout 2`) and exports `connectivity_results.csv` | No |
+| [`backup_config.py`](backup_config.py) | Saves timestamped `show running-config` backups to `backups/` (`chmod 0600`) | No |
+| [`reset_ospf.py`](reset_ospf.py) | Saves pre-reset running-config backups and removes `router ospf 1`, cost, and priority (`--dry-run` supported; requires typing `RESET OSPF`) | Yes (on confirmation) |
+| [`itt633_network_health.py`](itt633_network_health.py) | Performs 30 integrated checks (6 interfaces, 3 OSPF processes, 6 neighbors, 6 routes, 9 pings) + running-config backups + timestamped CSV reports | No |
+| [`fault_detector.py`](fault_detector.py) | Identifies interface, OSPF, and ping failures, highlights suspected local faults, and saves `fault_report.csv` | No |
+| [`master_automation.py`](master_automation.py) | Earlier combined script running OSPF checks, router-to-PC pings, and backups | No |
+| [`demo_runner.py`](demo_runner.py) | Orchestrates stages 1–6 (plus optional R3 `Fa0/0` fault/recovery demo) via `--guided` or interactive menu | Calls stages 1 & 3 |
+
+## Guided Execution Sequence (`demo_runner.py` — Table 3.3)
+
+| Stage | Script | Action |
+| --- | --- | --- |
+| 1 | `reset_ospf.py` | Back up and clear previous OSPF process 1 settings |
+| 2 | `pre_automation_check.py` | Confirm clean OSPF-free baseline (`24/24 PASS`) |
+| 3 | `configure_ospf.py` | Deploy and save OSPFv2 settings on R1, R2, and R3 |
+| 4 | `verify_ospf.py` | Print neighbor, route, and protocol outputs |
+| 5 | `test_connectivity.py` | Execute 9 router-to-PC ping tests |
+| 6 | `itt633_network_health.py` | Run integrated 30-check health verification & backups |
+| 7 *(Optional)* | `fault_detector.py` | Detect manually induced `R3 FastEthernet0/0` shutdown and re-verify after `no shutdown` |
+
+## Credential & Safety Handling
+- **No hardcoded passwords:** Every script prompts for the SSH password at runtime using Python's `getpass` (`configure_ospf.py` and `test_ssh.py` pre-set username `netadmin`; all others prompt for both username and password).
+- **Restricted file permissions:** Generated reports and backups set `0700` on output directories and `0600` on CSV/backup files.
