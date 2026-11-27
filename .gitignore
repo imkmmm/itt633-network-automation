@@ -15,7 +15,7 @@ env/
 .pytest_cache/
 *.retry
 
-# Heavy network emulator images & runtime VM state (exceeds 100 MB GitHub & uFuture limits)
+# Heavy network emulator images & runtime VM state
 *.bin
 *.image
 *.qcow2
@@ -28,7 +28,7 @@ topology/**/project-files/dynamips/
 topology/**/project-files/qemu/
 topology/**/project-files/vpcs/
 
-# Packaging output & archives
+# Local archive artifacts
 dist/
 *.zip
 

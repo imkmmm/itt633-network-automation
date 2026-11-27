@@ -25,4 +25,4 @@ Built in **GNS3 `2.2.61`** (`021126 group discussion.gns3`): three **Dynamips Ci
 - [`gns3-deployed-topology.png`](gns3-deployed-topology.png) — Final deployed GNS3 multiaccess OSPFv2 topology diagram (Figure 2.1 in the Final Report).
 - [`proposal-topology.pkt`](proposal-topology.pkt) — Initial Cisco Packet Tracer topology created during the proposal phase (`Router0`, `Router1`, `Router2`).
 
-> **Note:** Cisco IOS image binaries and VMware/GNS3 runtime VM snapshots are excluded via [`.gitignore`](../.gitignore) so the repository and uFuture submission archive remain well under `100 MB`.
+> **Note:** Cisco IOS image binaries and VMware/GNS3 runtime VM snapshots are excluded via [`.gitignore`](../.gitignore) to keep the repository lightweight.

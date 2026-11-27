@@ -1,8 +1,6 @@
-# Presentation Slides & Live Demonstration Guide (Deliverable 2 — Submit as `.pptx`)
+# Presentation Slides & Live Demonstration Guide
 
-> **uFuture Submission Rule:** Submit slides in **`.pptx`** format (max 100 MB). List the **Group Leader first** on the title slide.
-
-## Required Slide Coverage (Deliverable B & Section 17)
+## Slide Coverage
 1. **Title Slide** — Project title, ITT633, group members (**Group Leader first and labelled**), lecturer name.
 2. **Project Background & Problem Statement** — Enterprise scenario and manual configuration challenges.
 3. **Objectives** — Main and measurable specific objectives.

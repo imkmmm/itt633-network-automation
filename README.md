@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12.3-yellow)](requirements.txt)
 [![Netmiko](https://img.shields.io/badge/Netmiko-4.8.0-green)](requirements.txt)
 
-> **Appendix A & Deliverable 3 Repository:** This GitHub repository serves as **Appendix A (Python Source Code)** and the project deliverables archive for the Final Report (`ITT633` Network Automation Project, Universiti Teknologi MARA).
+> **Appendix A — Source Code Repository:** This GitHub repository serves as **Appendix A (Python Source Code)** and the supporting project archive for the Final Report (`ITT633` Network Automation Project, Universiti Teknologi MARA).
 
 ---
 
@@ -20,7 +20,6 @@
 | **Semester** | September 2026 – January 2027 |
 | **Faculty / University** | Faculty of Computer Science and Mathematics, Universiti Teknologi MARA (UiTM) |
 | **Lecturer** | Kamarul Ariffin Bin Abdul Basit |
-| **Submission Platform** | uFuture *(submitted by Group Leader)* |
 
 ---
 
@@ -114,7 +113,6 @@ All **12 project test cases (`TC1`–`TC12`)** passed verification. Detailed tab
 | [`configs/`](configs/README.md) | Sanitized baseline (pre-OSPF) and post-automation (OSPFv2) router configurations |
 | [`tests/`](tests/test-cases.md) | Master test matrix (`TC1`–`TC12`), 37 timestamped CSV report folders, and `Figure 4.1`–`4.29` screenshot evidence |
 | [`docs/`](docs/CONTRIBUTIONS.md) | Member contributions, report/slide outlines, proposal checklist, and Appendix A HTTPS link reference |
-| [`scripts/package-submission.ps1`](scripts/package-submission.ps1) | Packages Deliverable 3 (`README.md`, `requirements.txt`, `automation/`, `inventory/`, `topology/`, `configs/`, `tests/`) into a clean `<100 MB` `.zip` for uFuture |
 
 ---
 
@@ -176,9 +174,3 @@ python test_connectivity.py
 # End virtual environment session (Appendix B.8)
 deactivate
 ```
-
-### 4. Package Deliverable 3 (`.zip`) for uFuture (Windows PowerShell)
-```powershell
-.\scripts\package-submission.ps1
-```
-Generates `dist\ITT633_CDCS2555B_Project_Files.zip` and verifies it is under uFuture's `100 MB` limit.

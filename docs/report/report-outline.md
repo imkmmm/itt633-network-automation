@@ -1,6 +1,4 @@
-# Final Project Report Outline (Deliverable 1 — Submit as `.pdf`)
-
-> **uFuture Submission Rule:** Export the final report as **`.pdf`** (max 100 MB). List the **Group Leader first** on the cover page and in the contribution table.
+# Final Project Report Outline
 
 ## Required Structure
 

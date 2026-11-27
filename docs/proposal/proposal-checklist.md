@@ -1,7 +1,5 @@
 # ITT633 Project Proposal Checklist (Section 8)
 
-Obtain lecturer approval via uFuture before starting full development.
-
 ## Page Limit & Formatting
 - [ ] **Maximum 5 pages** (excluding Cover Page and References).
 - [ ] Concise writing and readable, clearly labelled diagrams.
