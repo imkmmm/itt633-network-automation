@@ -1,0 +1,11 @@
+# Core Python network automation libraries (ITT633 Section 7)
+netmiko>=4.3.0
+pyyaml>=6.0.1
+jinja2>=3.1.4
+python-dotenv>=1.0.1
+textfsm>=1.1.3
+
+# Optional alternatives (uncomment if used by your chosen automation workflow):
+# paramiko>=3.4.0
+# napalm>=5.0.0
+# Note: If using Ansible, run it via Linux/WSL2 and store playbooks in automation/.

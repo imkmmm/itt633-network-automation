@@ -1,0 +1,66 @@
+# Sample multi-device inventory (copy to inventory/devices.yaml and customize for your topology).
+# Credentials should be loaded from environment variables (.env), NOT hardcoded here.
+
+project:
+  name: "ITT633 Enterprise Network Automation"
+  automation_area: "OSPFv2" # Update to your chosen Section 4 area
+
+defaults:
+  device_type: cisco_ios
+  port: 22
+  username_env: NET_USERNAME
+  password_env: NET_PASSWORD
+  secret_env: NET_ENABLE_SECRET
+
+devices:
+  - name: R1
+    site: HQ
+    role: core_router
+    host: 192.168.100.1
+    router_id: 1.1.1.1
+    ospf_process_id: 1
+    networks:
+      - network: 10.0.12.0
+        wildcard: 0.0.0.3
+        area: 0
+      - network: 192.168.10.0
+        wildcard: 0.0.0.255
+        area: 0
+
+  - name: R2
+    site: Branch-1
+    role: branch_router
+    host: 192.168.100.2
+    router_id: 2.2.2.2
+    ospf_process_id: 1
+    networks:
+      - network: 10.0.12.0
+        wildcard: 0.0.0.3
+        area: 0
+      - network: 192.168.20.0
+        wildcard: 0.0.0.255
+        area: 0
+
+  - name: R3
+    site: Branch-2
+    role: branch_router
+    host: 192.168.100.3
+    router_id: 3.3.3.3
+    ospf_process_id: 1
+    networks:
+      - network: 10.0.23.0
+        wildcard: 0.0.0.3
+        area: 0
+      - network: 192.168.30.0
+        wildcard: 0.0.0.255
+        area: 0
+
+  - name: SW1
+    site: HQ
+    role: access_switch
+    host: 192.168.100.11
+    vlans:
+      - id: 10
+        name: STAFF
+      - id: 20
+        name: SERVERS

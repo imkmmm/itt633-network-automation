@@ -1,0 +1,39 @@
+# Environment & credentials (never commit real secrets; commit .env.example instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & Ansible runtime artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.retry
+
+# Heavy network emulator images & runtime VM state (exceeds 100 MB GitHub & uFuture limits)
+*.bin
+*.image
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+*.iso
+topology/**/project-files/dynamips/
+topology/**/project-files/qemu/
+topology/**/project-files/vpcs/
+
+# Packaging output & archives
+dist/
+*.zip
+
+# OS & Office temporary lock files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
